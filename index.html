@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jeeranan Buanlerst | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Inter','Noto Sans Thai',sans-serif;background:linear-gradient(160deg,#fdf2f8 0%,#f0f9ff 45%,#f0fdf4 100%);color:#475569;line-height:1.7;min-height:100vh;overflow-x:hidden}
+    .container{max-width:1100px;margin:0 auto;padding:0 24px}
+    .sticker{position:absolute;pointer-events:none;opacity:.65;z-index:0}
+
+    header{padding:16px 0;position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);z-index:100;border-bottom:1px solid rgba(0,0,0,.04)}
+    nav{display:flex;justify-content:space-between;align-items:center}
+    .logo{font-size:1.2rem;font-weight:700;color:#be185d;display:flex;align-items:center;gap:8px}
+    .logo svg{width:20px;height:20px}
+    .nav-links{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+    .nav-links a{text-decoration:none;color:#64748b;font-weight:500;font-size:.9rem;transition:color .2s}
+    .nav-links a:hover{color:#be185d}
+
+    .hero{padding:64px 0 48px;text-align:center;position:relative}
+    .hero-avatar{width:140px;height:140px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 12px 32px rgba(190,24,93,.18);margin-bottom:20px;background:#fce7f3;display:flex;align-items:center;justify-content:center;margin-left:auto;margin-right:auto;font-size:2rem;font-weight:700;color:#be185d}
+    .hero h1{font-size:2.35rem;font-weight:700;color:#1e293b;margin-bottom:6px;letter-spacing:-.5px}
+    .hero .role{font-size:1.1rem;color:#be185d;font-weight:500;margin-bottom:16px}
+    .hero .bio{max-width:600px;margin:0 auto 28px;color:#64748b;font-size:1rem}
+    .hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .btn{padding:11px 24px;border-radius:50px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .25s;display:inline-flex;align-items:center;gap:8px}
+    .btn-primary{background:linear-gradient(135deg,#f9a8d4,#c4b5fd);color:#fff;box-shadow:0 4px 16px rgba(190,24,93,.22)}
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(190,24,93,.3)}
+    .btn-outline{background:#fff;color:#be185d;border:2px solid #fbcfe8}
+    .btn-outline:hover{background:#fdf2f8}
+
+    section{padding:52px 0;position:relative}
+    .section-title{font-size:1.7rem;font-weight:700;color:#1e293b;text-align:center;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:10px}
+    .section-title svg{width:24px;height:24px}
+    .section-subtitle{text-align:center;color:#94a3b8;margin-bottom:32px;font-size:.95rem}
+
+    .about-card{background:#fff;border-radius:22px;padding:34px 38px;box-shadow:0 10px 36px rgba(0,0,0,.04);max-width:820px;margin:0 auto}
+    .about-card p{color:#64748b;margin-bottom:12px;font-size:1rem}
+    .about-info{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;margin-top:18px;padding-top:18px;border-top:1px solid #f1f5f9}
+    .about-info-item{font-size:.88rem;color:#64748b}
+    .about-info-item strong{color:#1e293b;font-weight:600}
+
+    .skills-category{margin-bottom:24px}
+    .skills-category h3{font-size:.95rem;font-weight:600;color:#be185d;margin-bottom:10px;text-align:center}
+    .skills-grid{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;max-width:780px;margin:0 auto}
+    .skill-tag{background:#fff;padding:8px 16px;border-radius:50px;font-size:.85rem;font-weight:500;color:#64748b;box-shadow:0 3px 10px rgba(0,0,0,.04);border:1px solid #f1f5f9}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+    .project-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.05);transition:transform .3s,box-shadow .3s;cursor:pointer;border:none;text-align:left;width:100%;font-family:inherit;padding:0}
+    .project-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.1)}
+    .project-image-wrap{width:100%;height:170px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+    .project-icon-cover{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+    .project-icon-cover .icon-circle{width:72px;height:72px;border-radius:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+    .project-icon-cover .icon-circle svg{width:36px;height:36px}
+    .project-icon-cover .icon-label{font-size:.78rem;font-weight:600;opacity:.75}
+    .cover-sathu{background:linear-gradient(145deg,#fdf2f8,#fce7f3 40%,#fbcfe8)}
+    .cover-sathu .icon-circle{background:linear-gradient(135deg,#f9a8d4,#f472b6);color:#fff}
+    .cover-sathu .icon-label{color:#be185d}
+    .cover-sut{background:linear-gradient(145deg,#f5f3ff,#ede9fe 40%,#ddd6fe)}
+    .cover-sut .icon-circle{background:linear-gradient(135deg,#c4b5fd,#a78bfa);color:#fff}
+    .cover-sut .icon-label{color:#6d28d9}
+    .cover-chang{background:linear-gradient(145deg,#eff6ff,#dbeafe 40%,#bfdbfe)}
+    .cover-chang .icon-circle{background:linear-gradient(135deg,#93c5fd,#60a5fa);color:#fff}
+    .cover-chang .icon-label{color:#1d4ed8}
+    .cover-resto{background:linear-gradient(145deg,#fff7ed,#ffedd5 40%,#fed7aa)}
+    .cover-resto .icon-circle{background:linear-gradient(135deg,#fdba74,#fb923c);color:#fff}
+    .cover-resto .icon-label{color:#c2410c}
+    .project-header{padding:16px 20px 6px}
+    .project-period{font-size:.75rem;color:#94a3b8;font-weight:500;margin-bottom:3px}
+    .project-title{font-size:1.1rem;font-weight:600;color:#1e293b;margin-bottom:2px}
+    .project-subtitle{font-size:.85rem;color:#be185d;font-weight:500}
+    .project-content{padding:6px 20px 18px}
+    .project-desc-short{font-size:.85rem;color:#64748b;margin-bottom:10px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .project-tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:.7rem;padding:3px 10px;border-radius:20px;font-weight:500}
+    .tag-pink{background:#fce7f3;color:#be185d}
+    .tag-purple{background:#ede9fe;color:#6d28d9}
+    .tag-blue{background:#e0f2fe;color:#0369a1}
+    .tag-green{background:#dcfce7;color:#15803d}
+    .tag-orange{background:#ffedd5;color:#c2410c}
+    .tag-slate{background:#f1f5f9;color:#475569}
+    .view-detail{display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-size:.8rem;color:#be185d;font-weight:600}
+    .view-detail svg{width:13px;height:13px}
+
+    .activities-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+    .activity-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.05);transition:transform .3s}
+    .activity-card:hover{transform:translateY(-4px)}
+    .activity-imgs{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4px;
+      height:160px;
+      overflow:hidden;
+      background:#f8fafc;
+    }
+    .activity-imgs img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      display:block;
+    }
+    .activity-body{padding:16px 18px 18px}
+    .activity-date{font-size:.75rem;color:#94a3b8;font-weight:500;margin-bottom:4px}
+    .activity-title{font-size:1.05rem;font-weight:600;color:#1e293b;margin-bottom:4px}
+    .activity-role{font-size:.82rem;color:#be185d;font-weight:500;margin-bottom:8px}
+    .activity-desc{font-size:.85rem;color:#64748b;line-height:1.55}
+
+    .edu-card{background:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 8px 28px rgba(0,0,0,.04);max-width:700px;margin:0 auto;text-align:center}
+    .edu-card h3{font-size:1.15rem;color:#1e293b;margin-bottom:4px}
+    .edu-card .degree{color:#be185d;font-weight:500;margin-bottom:8px}
+    .edu-card .meta{color:#64748b;font-size:.9rem}
+
+    .contact-box{background:#fff;border-radius:22px;padding:40px;text-align:center;box-shadow:0 10px 36px rgba(0,0,0,.04);max-width:560px;margin:0 auto}
+    .contact-box p{color:#64748b;margin-bottom:20px}
+    .contact-links{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .contact-link{padding:10px 20px;background:#fdf2f8;border-radius:50px;text-decoration:none;color:#be185d;font-weight:500;font-size:.88rem;transition:background .2s}
+    .contact-link:hover{background:#fce7f3}
+
+    footer{text-align:center;padding:32px 0;color:#94a3b8;font-size:.85rem}
+
+    .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.48);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:all .3s}
+    .modal-overlay.active{opacity:1;visibility:visible}
+    .modal{background:#fff;border-radius:22px;max-width:720px;width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.15);transform:translateY(24px) scale(.97);transition:transform .3s;position:relative}
+    .modal-overlay.active .modal{transform:translateY(0) scale(1)}
+    .modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;border:none;background:#fdf2f8;color:#be185d;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}
+    .modal-close:hover{background:#fce7f3}
+    .modal-close svg{width:16px;height:16px}
+    .modal-images{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 18px 0}
+    .modal-images .main-img{grid-column:1/-1;height:280px;border-radius:14px;overflow:hidden;background:#fdf2f8}
+    .modal-images .sub-img{height:130px;border-radius:12px;overflow:hidden;background:#fdf2f8}
+    .modal-images img{width:100%;height:100%;object-fit:contain}
+    .modal-body{padding:22px 26px 28px}
+    .modal-period{font-size:.8rem;color:#94a3b8;font-weight:500;margin-bottom:4px}
+    .modal-title{font-size:1.4rem;font-weight:700;color:#1e293b;margin-bottom:4px}
+    .modal-subtitle{font-size:.95rem;color:#be185d;font-weight:500;margin-bottom:14px}
+    .modal-desc{color:#64748b;font-size:.92rem;margin-bottom:16px}
+    .modal-desc ul{padding-left:18px;margin-top:8px}
+    .modal-desc li{margin-bottom:5px}
+    .modal-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:16px}
+    .modal-role{background:#fdf2f8;border-radius:12px;padding:14px 16px;font-size:.88rem;color:#64748b}
+    .modal-role strong{color:#be185d;display:block;margin-bottom:3px;font-size:.8rem}
+
+    @media(max-width:768px){
+      .projects-grid,.activities-grid{grid-template-columns:1fr}
+      .hero h1{font-size:1.85rem}
+      .nav-links{gap:12px;font-size:.82rem}
+      .about-card,.contact-box{padding:24px}
+      .about-info{grid-template-columns:1fr}
+      .modal-images .main-img{height:200px}
+      .modal-images .sub-img{height:100px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+        Jeeranan B.
+      </div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <svg class="sticker" style="top:24px;left:6%;width:44px;height:44px;color:#f9a8d4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7-6.3-4.6L5.7 21l2.3-7-6-4.6h7.6z"/></svg>
+  <svg class="sticker" style="top:70px;right:8%;width:32px;height:32px;color:#c4b5fd" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/></svg>
+  <svg class="sticker" style="bottom:30px;left:12%;width:28px;height:28px;color:#86efac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+  <div class="container">
+    <img src="portfolio/profile.jpg" alt="Jeeranan Buanlerst" class="hero-avatar">
+    <h1>Jeeranan Buanlerst</h1>
+    <p class="role">Mobile Application &amp; Web Developer</p>
+    <p class="bio">Digital Technology student with hands-on experience developing web and mobile applications. Experienced in frontend and backend development, API integration, and database management using React Native, Next.js, ASP.NET Core, SwiftUI, Supabase, and Firebase.</p>
+    <div class="hero-buttons">
+      <a href="https://github.com/Jeeranan-b" class="btn btn-primary" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/jeeranan-buanlerst" class="btn btn-outline" target="_blank">LinkedIn</a>
+      <a href="mailto:Jeerananbuanlerst@gmail.com" class="btn btn-outline">Email</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      About Me
+    </h2>
+    <p class="section-subtitle">Personal information &amp; goals</p>
+    <div class="about-card">
+      <p>Hello! I'm Jeeranan Buanlerst, a Digital Technology student at Suranaree University of Technology (SUT). I'm passionate about building practical, user-focused applications across both mobile and web platforms.</p>
+      <p>I have hands-on experience in full-stack development, including React Native, Expo, Next.js, ASP.NET Core, Supabase, and Firebase. I enjoy turning ideas into real working products and continuously improving my skills through real projects.</p>
+      <p>I'm currently looking for an internship opportunity where I can contribute, learn from experienced developers, and grow as a software developer.</p>
+      <div class="about-info">
+        <div class="about-info-item"><strong>Birthday:</strong> 13 February 2006</div>
+        <div class="about-info-item"><strong>Phone:</strong> 098-206-8370</div>
+        <div class="about-info-item"><strong>Email:</strong> Jeerananbuanlerst@gmail.com</div>
+        <div class="about-info-item"><strong>Location:</strong> Buriram, Thailand</div>
+        <div class="about-info-item"><strong>GitHub:</strong> Jeeranan-b</div>
+        <div class="about-info-item"><strong>Language:</strong> Thai (Native), English (Basic)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Technical Skills
+    </h2>
+    <p class="section-subtitle">Technologies &amp; tools I work with</p>
+    <div class="skills-category"><h3>Cross-Platform &amp; Mobile</h3><div class="skills-grid"><div class="skill-tag">React Native</div><div class="skill-tag">Expo</div><div class="skill-tag">SwiftUI</div></div></div>
+    <div class="skills-category"><h3>Frontend Development</h3><div class="skills-grid"><div class="skill-tag">Next.js</div><div class="skill-tag">React</div><div class="skill-tag">JavaScript</div><div class="skill-tag">HTML</div><div class="skill-tag">CSS</div></div></div>
+    <div class="skills-category"><h3>Backend &amp; Database</h3><div class="skills-grid"><div class="skill-tag">ASP.NET Core</div><div class="skill-tag">C#</div><div class="skill-tag">Supabase</div><div class="skill-tag">Firebase</div><div class="skill-tag">MySQL</div><div class="skill-tag">Entity Framework</div></div></div>
+    <div class="skills-category"><h3>UI/UX &amp; Tools</h3><div class="skills-grid"><div class="skill-tag">Figma</div><div class="skill-tag">Prototyping</div><div class="skill-tag">Git</div><div class="skill-tag">GitHub</div><div class="skill-tag">VS Code</div><div class="skill-tag">REST API</div></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+      Project Experience
+    </h2>
+    <p class="section-subtitle">Click any project to see screenshots &amp; details</p>
+    <div class="projects-grid">
+
+      <button class="project-card" onclick="openModal('sathu')">
+        <div class="project-image-wrap cover-sathu">
+          <div class="project-icon-cover">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/>
+                <path d="M5 19h14"/>
+                <path d="M8 19v-3a4 4 0 0 1 8 0v3"/>
+              </svg>
+            </div>
+            <span class="icon-label">Merit · Mobile App</span>
+          </div>
+        </div>
+        <div class="project-header">
+          <div class="project-period">Jun – Sep 2026</div>
+          <h3 class="project-title">Sathu</h3>
+          <div class="project-subtitle">Cross-Platform Merit-Making Mobile App</div>
+        </div>
+        <div class="project-content">
+          <p class="project-desc-short">Mobile app for merit-making and temple services with login, donations, activities, and profiles.</p>
+          <div class="project-tags"><span class="tag tag-pink">React Native</span><span class="tag tag-purple">Expo</span><span class="tag tag-green">Supabase</span></div>
+          <div class="view-detail">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+      </button>
+
+      <button class="project-card" onclick="openModal('sutmatch')">
+        <div class="project-image-wrap cover-sut">
+          <div class="project-icon-cover">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <span class="icon-label">Match · Web App</span>
+          </div>
+        </div>
+        <div class="project-header">
+          <div class="project-period">Oct 2024 – Jan 2025</div>
+          <h3 class="project-title">SUT Match</h3>
+          <div class="project-subtitle">Student Matching Web Application</div>
+        </div>
+        <div class="project-content">
+          <p class="project-desc-short">Web app for SUT students to find friends and partners with matching, search, and chat.</p>
+          <div class="project-tags"><span class="tag tag-blue">Next.js</span><span class="tag tag-purple">React</span><span class="tag tag-green">Supabase</span></div>
+          <div class="view-detail">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+      </button>
+
+      <button class="project-card" onclick="openModal('changonline')">
+        <div class="project-image-wrap cover-chang">
+          <div class="project-icon-cover">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+              </svg>
+            </div>
+            <span class="icon-label">Technician · Web</span>
+          </div>
+        </div>
+        <div class="project-header">
+          <div class="project-period">Oct 2024 – Jan 2025</div>
+          <h3 class="project-title">ChangOnline</h3>
+          <div class="project-subtitle">Online Technician Service Platform</div>
+        </div>
+        <div class="project-content">
+          <p class="project-desc-short">Web platform for searching and connecting with technicians, registration and job management.</p>
+          <div class="project-tags"><span class="tag tag-slate">ASP.NET Core</span><span class="tag tag-blue">C#</span><span class="tag tag-green">Entity Framework</span></div>
+          <div class="view-detail">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+      </button>
+
+      <button class="project-card" onclick="openModal('restaurant')">
+        <div class="project-image-wrap cover-resto">
+          <div class="project-icon-cover">
+            <div class="icon-circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+                <path d="M7 2v20"/>
+                <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/>
+              </svg>
+            </div>
+            <span class="icon-label">Booking · iOS App</span>
+          </div>
+        </div>
+        <div class="project-header">
+          <div class="project-period">Feb – May 2025</div>
+          <h3 class="project-title">Restaurant Booking</h3>
+          <div class="project-subtitle">Restaurant Reservation Mobile App</div>
+        </div>
+        <div class="project-content">
+          <p class="project-desc-short">iOS app for restaurant discovery, table reservations, chat, and reviews with Firebase.</p>
+          <div class="project-tags"><span class="tag tag-blue">SwiftUI</span><span class="tag tag-orange">Firebase</span><span class="tag tag-green">Firestore</span></div>
+          <div class="view-detail">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+        </div>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+<section id="activities">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      University Activities
+    </h2>
+    <p class="section-subtitle">Camps, ceremonies &amp; tech events</p>
+    <div class="activities-grid">
+
+      <div class="activity-card">
+        <div class="activity-imgs">
+          <img src="portfolio/act-mentor-1.jpg" alt="Mentor camp group">
+          <img src="portfolio/act-mentor-2.jpg" alt="Mentor team">
+        </div>
+        <div class="activity-body">
+          <div class="activity-date">3–5 ต.ค. 2568</div>
+          <div class="activity-title">ค่ายผู้นำด้านอนุรักษ์</div>
+          <div class="activity-role">พี่เลี้ยง · ชมรมอนุรักษ์สภาพแวดล้อม มทส</div>
+          <p class="activity-desc">จัดค่าย ดูแลน้อง และพาน้องทำกิจกรรมด้านอนุรักษ์สิ่งแวดล้อม</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-imgs">
+          <img src="portfolio/act-badge-1.jpg" alt="Badge ceremony">
+          <img src="portfolio/act-badge-2.jpg" alt="Group at monument">
+        </div>
+        <div class="activity-body">
+          <div class="activity-date">26 มิ.ย. 2568</div>
+          <div class="activity-title">พิธีไหว้ครู และพิธีมอบเข็ม</div>
+          <div class="activity-role">ตัวแทนถือเข็มประดับให้น้อง ๆ</div>
+          <p class="activity-desc">เป็นตัวแทนในพิธีมอบเข็มประดับให้กับน้องนักศึกษาใหม่</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-imgs">
+          <img src="portfolio/act-junior-1.png" alt="Junior camp">
+          <img src="portfolio/act-junior-2.png" alt="Junior camp friends">
+        </div>
+        <div class="activity-body">
+          <div class="activity-date">14–16 ก.พ. 2568</div>
+          <div class="activity-title">ค่ายอนุรักษ์สภาพแวดล้อม</div>
+          <div class="activity-role">น้องค่าย · ชมรมอนุรักษ์สภาพแวดล้อม มทส</div>
+          <p class="activity-desc">เข้าร่วมค่าย เดินป่า ทำกิจกรรม และได้เพื่อนใหม่</p>
+        </div>
+      </div>
+
+      <div class="activity-card">
+        <div class="activity-imgs">
+          <img src="portfolio/act-tech-1.png" alt="Techtopia souvenirs">
+          <img src="portfolio/act-tech-3.png" alt="Techtopia badges">
+        </div>
+        <div class="activity-body">
+          <div class="activity-date">16 ก.ย. 2569</div>
+          <div class="activity-title">KBTG Techtopia 2026</div>
+          <div class="activity-role">Attendee · Session Quantum Technology</div>
+          <p class="activity-desc">เข้าร่วม Session 2 เกี่ยวกับ Quantum Technology และเดินชมบูธเทคโนโลยีต่าง ๆ</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      Education
+    </h2>
+    <p class="section-subtitle">Academic background</p>
+    <div class="edu-card">
+      <h3>Suranaree University of Technology (SUT)</h3>
+      <div class="degree">Bachelor of Information Science (Digital Technology)</div>
+      <div class="meta">School of Digital Arts and Science<br>GPAX: 3.24 &nbsp;|&nbsp; Expected Graduation: 2028</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#be185d" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Contact Me
+    </h2>
+    <p class="section-subtitle">Open for internship opportunities</p>
+    <div class="contact-box">
+      <p>I'm currently looking for an internship opportunity in mobile or web development. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:Jeerananbuanlerst@gmail.com" class="contact-link">Email</a>
+        <a href="https://github.com/Jeeranan-b" class="contact-link" target="_blank">GitHub</a>
+        <a href="https://linkedin.com/in/jeeranan-buanlerst" class="contact-link" target="_blank">LinkedIn</a>
+        <a href="tel:+66982068370" class="contact-link">098-206-8370</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Jeeranan Buanlerst · Portfolio for Internship</p>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-sathu">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sathu')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-images">
+      <div class="main-img"><img src="portfolio/sathu-home.png" alt="Sathu Home"></div>
+      <div class="sub-img"><img src="portfolio/sathu-2.png" alt="Activities"></div>
+      <div class="sub-img"><img src="portfolio/sathu-1.png" alt="Donate"></div>
+      <div class="sub-img" style="grid-column:1/-1;height:150px"><img src="portfolio/sathu-3.png" alt="History"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-period">Jun – Sep 2026</div>
+      <h3 class="modal-title">Sathu</h3>
+      <div class="modal-subtitle">Cross-Platform Merit-Making Mobile Application</div>
+      <div class="modal-tags"><span class="tag tag-pink">React Native</span><span class="tag tag-purple">Expo</span><span class="tag tag-green">Supabase</span><span class="tag tag-blue">API</span><span class="tag tag-orange">Figma</span></div>
+      <div class="modal-desc">
+        <p>Developed a cross-platform mobile app for merit-making and temple services.</p>
+        <ul>
+          <li>Implemented login, chat, donations, temple search, activities, and profiles</li>
+          <li>Integrated APIs and backend services with Supabase</li>
+          <li>Designed UI with Figma and built with React Native + Expo</li>
+        </ul>
+      </div>
+      <div class="modal-role"><strong>My Role</strong>Full-stack mobile development — UI, API integration, Supabase backend</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-sutmatch">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('sutmatch')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-images">
+      <div class="main-img"><img src="portfolio/sutmatch-1.jpg" alt="SUT Match Landing"></div>
+      <div class="sub-img"><img src="portfolio/sutmatch-2.jpg" alt="Match profile"></div>
+      <div class="sub-img"><img src="portfolio/sutmatch-3.jpg" alt="Chat"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-period">Oct 2024 – Jan 2025</div>
+      <h3 class="modal-title">SUT Match</h3>
+      <div class="modal-subtitle">Student Matching Web Application</div>
+      <div class="modal-tags"><span class="tag tag-blue">Next.js</span><span class="tag tag-purple">React</span><span class="tag tag-green">Supabase</span><span class="tag tag-orange">Figma</span></div>
+      <div class="modal-desc">
+        <p>Web app for SUT students to find friends and potential partners.</p>
+        <ul>
+          <li>Matching, random matching, search, and next-profile features</li>
+          <li>Chat system between matched users</li>
+          <li>Full frontend, backend, and database integration</li>
+        </ul>
+      </div>
+      <div class="modal-role"><strong>My Role</strong>Full-stack — Next.js/React, Supabase, Figma UI design</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-changonline">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('changonline')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-images">
+      <div class="main-img"><img src="portfolio/chang-1.jpg" alt="ChangOnline Home"></div>
+      <div class="sub-img"><img src="portfolio/chang-2.jpg" alt="Jobs"></div>
+      <div class="sub-img"><img src="portfolio/chang-3.jpg" alt="Service requests"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-period">Oct 2024 – Jan 2025</div>
+      <h3 class="modal-title">ChangOnline</h3>
+      <div class="modal-subtitle">Online Technician Service Platform</div>
+      <div class="modal-tags"><span class="tag tag-slate">ASP.NET Core</span><span class="tag tag-blue">C#</span><span class="tag tag-green">Entity Framework</span><span class="tag tag-purple">MVC</span></div>
+      <div class="modal-desc">
+        <p>Web platform for searching and connecting with technicians.</p>
+        <ul>
+          <li>Technician registration and category search</li>
+          <li>Job listing and service request management</li>
+          <li>Built with ASP.NET Core MVC, C#, and Entity Framework</li>
+        </ul>
+      </div>
+      <div class="modal-role"><strong>My Role</strong>Full-stack — ASP.NET Core, C#, Entity Framework, database design</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-restaurant">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('restaurant')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="modal-images">
+      <div class="main-img"><img src="portfolio/resto-home.png" alt="Restaurant Home"></div>
+      <div class="sub-img"><img src="portfolio/resto-2.png" alt="Reservations"></div>
+      <div class="sub-img"><img src="portfolio/resto-3.png" alt="Chat"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-period">Feb – May 2025</div>
+      <h3 class="modal-title">Restaurant Booking</h3>
+      <div class="modal-subtitle">Restaurant Reservation Mobile Application</div>
+      <div class="modal-tags"><span class="tag tag-blue">SwiftUI</span><span class="tag tag-orange">Firebase</span><span class="tag tag-green">Firestore</span><span class="tag tag-purple">Auth</span></div>
+      <div class="modal-desc">
+        <p>iOS mobile app for restaurant discovery and table reservations.</p>
+        <ul>
+          <li>Login, booking, restaurant management, recommendations, and reviews</li>
+          <li>Customer chat for restaurants</li>
+          <li>Firebase Authentication, Firestore, and Storage</li>
+        </ul>
+      </div>
+      <div class="modal-role"><strong>My Role</strong>iOS development — SwiftUI + Firebase full integration</div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openModal(id){
+  document.getElementById('modal-'+id).classList.add('active');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.remove('active');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.modal-overlay').forEach(function(o){
+  o.addEventListener('click', function(e){
+    if(e.target === this){
+      this.classList.remove('active');
+      document.body.style.overflow='';
+    }
+  });
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    document.querySelectorAll('.modal-overlay.active').forEach(function(m){
+      m.classList.remove('active');
+    });
+    document.body.style.overflow='';
+  }
+});
+</script>
+</body>
+</html>
